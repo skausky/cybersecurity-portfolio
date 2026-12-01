@@ -2,7 +2,7 @@
 
 I finished my B.S. in Cybersecurity in May 2026 and I'm looking for an entry-level SOC or security analyst role.
 
-Most of what I know I learned by building things and then working out how a defender would catch them. A lot of it is wireless and embedded work: ESP32 boards, 802.11 frames, cameras on my own network. Each project says what I built, what went wrong, and what a SOC would actually see.
+I learn by building things and then working out how a defender would catch them. This page shows the projects I've documented so far, and I'm adding more as I write them up. Each one says what I built, what went wrong, and what a SOC would actually see.
 
 ## Projects I built
 
