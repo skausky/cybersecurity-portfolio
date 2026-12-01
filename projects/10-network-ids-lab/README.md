@@ -50,23 +50,24 @@ action  proto  src_ip  src_port  direction  dst_ip  dst_port  (options)
 alert   tcp    any     any       ->         $HOME_NET  any    (msg:"..."; sid:9000001; rev:1;)
 ```
 
-### Detection rules written in this lab
+### Detection rules I drafted (examples below)
 
 | Rule | Detects | ATT&CK |
 |------|---------|--------|
-| [`nmap_syn_scan.rules`](./suricata-rules/nmap_syn_scan.rules) | Nmap SYN port scan pattern | T1046 Network Service Discovery |
-| [`http_suspicious_ua.rules`](./suricata-rules/http_suspicious_ua.rules) | Curl/Python/Nmap User-Agent on HTTP | T1071.001 Web Protocols |
-| [`dns_high_volume.rules`](./suricata-rules/dns_high_volume.rules) | DNS flood / potential DGA activity | T1568 Dynamic Resolution |
-| [`smb_eternal_blue.rules`](./suricata-rules/smb_eternal_blue.rules) | MS17-010 EternalBlue exploit attempt | T1210 Exploitation of Remote Services |
-| [`icmp_tunnel.rules`](./suricata-rules/icmp_tunnel.rules) | Oversized ICMP payloads (potential tunnel) | T1095 Non-Application Layer Protocol |
+| `nmap_syn_scan.rules` | Nmap SYN port scan pattern | T1046 Network Service Discovery |
+| `http_suspicious_ua.rules` | Curl/Python/Nmap User-Agent on HTTP | T1071.001 Web Protocols |
+| `dns_high_volume.rules` | DNS flood / potential DGA activity | T1568 Dynamic Resolution |
+| `smb_eternal_blue.rules` | MS17-010 EternalBlue exploit attempt | T1210 Exploitation of Remote Services |
+| `icmp_tunnel.rules` | Oversized ICMP payloads (potential tunnel) | T1095 Non-Application Layer Protocol |
 
 ### Example — Nmap SYN scan detection
 
+Fires when one source sends 30+ bare SYN packets (no ACK) within 10 seconds.
+
 ```suricata
-# Detect Nmap SYN scan: large number of SYN packets, no established connections
 alert tcp any any -> $HOME_NET any (
     msg:"SCAN Nmap SYN scan detected";
-    flags:S,12;                        # SYN only (no ACK)
+    flags:S,12;
     detection_filter:track by_src, count 30, seconds 10;
     classtype:network-scan;
     sid:9000001;
@@ -85,7 +86,7 @@ alert tcp any any -> $HOME_NET 445 (
     msg:"EXPLOIT EternalBlue MS17-010 SMBv1 attempt";
     content:"|00 00 00 00|";
     content:"|FF|SMB";
-    content:"|73 00 00 00 00 00 00 00|";  # negotiate request signature
+    content:"|73 00 00 00 00 00 00 00|";
     classtype:attempted-admin;
     sid:9000010;
     rev:2;

@@ -12,7 +12,7 @@
 
 Surveillance hardware is a radio device first. ALPR cameras, body cameras and in-vehicle routers all broadcast Wi-Fi frames or BLE advertisements, and those broadcasts carry vendor-identifying fields: the **OUI** (first three bytes of the MAC address), SSIDs, BLE **company IDs** and **service UUIDs**. RoadWatch listens for those fields from a moving car and turns matches into prioritised alerts.
 
-It is built on top of [OUI-SPY Unified](https://github.com/colonelpanichacks/oui-spy-unified-blue) by Colonel Panic, an open-source multi-mode firmware for a single ESP32-S3. **RoadWatch is my extension of it** into a three-board in-car system; see [What I built](#-what-i-built) for the split.
+It is built on top of [OUI-SPY Unified](https://github.com/colonelpanichacks/oui-spy-unified-blue) by Colonel Panic, an open-source multi-mode firmware for a single ESP32-S3. **RoadWatch is my extension of it** into a three-board in-car system; see [What I built](#what-i-built) for the split.
 
 ## Skills & Technologies
 
