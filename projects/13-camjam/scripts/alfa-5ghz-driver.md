@@ -20,7 +20,7 @@ cd /path/to/camjam   # or just run from the repo root
 sudo ./scripts/fix-alfa-5ghz.sh
 ```
 
-This installs **`88XXau`** via DKMS from [`rtl8812au/`](../rtl8812au/), writes `/etc/modprobe.d/camjam-alfa-88xxau.conf`, unloads **rtw88**, and verifies channel 36 (5 GHz).
+This installs **`88XXau`** via DKMS from a local `rtl8812au/` checkout ([aircrack-ng/rtl8812au](https://github.com/aircrack-ng/rtl8812au), not included in this repo), writes `/etc/modprobe.d/camjam-alfa-88xxau.conf`, unloads **rtw88**, and verifies channel 36 (5 GHz).
 
 After reboot or replug:
 

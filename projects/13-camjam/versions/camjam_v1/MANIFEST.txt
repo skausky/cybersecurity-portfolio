@@ -1,6 +1,5 @@
 # CamJam v1 archive manifest
 # Created: 2026-06-05T14:21:58-05:00
-9e1066340fa38bae87dee3be42a473029afccd9eb47ff115f747ea73d0075fb4  ./.continue/rules/new-rule.md
 d41927d4f3ef69401cbfd958a6742713869a25b68b764ab3f109d8a21e49b00c  ./multi.sh
 e7fec4e59c6d8f16a7ff29d0179e9599c665ee20936c25a5e68859b50d16f2f5  ./README.md
 dd88321fc97701c227817d9e02e3b2e7f9ca83770ee0ede8161214df779c1819  ./rtl8812au/android/android_ref_codes_10.x/Realtek_Wi-Fi_SDK_for_Android_10.pdf

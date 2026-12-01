@@ -9,11 +9,11 @@ Most of what I know I learned by building things and then working out how a defe
 | Project | What it is |
 |---|---|
 | [ackwave](./projects/15-ackwave/) | An ESP32-S3 that detects people moving by measuring the Wi-Fi signal from a router it never connects to. C firmware, detection on the board, tested overnight against a mmWave radar. [Code](https://github.com/skausky/ackwave) |
-| [Insider Threat Detector](./projects/07-insider-threat-detector/) | A Windows agent in C (processes, USB, clipboard, window titles, uploads) that reports to a Flask server with risk scoring, alerts and a live dashboard. [Code](https://github.com/skausky/InsiderThreatDetector) |
-| [CamJam](./projects/13-camjam/) | A Wi-Fi monitoring and deauthentication lab tool that picks out cameras by vendor, built so I'd know exactly what a deauth attack looks like before writing detections for it. [Code](https://github.com/skausky/camjam) |
-| [RTSP Camera Scanner](./projects/14-rtsp-camera-scanner/) | Finds IP cameras on a network and checks them for default logins, open streams and known CVEs (CVE-2017-7921, Dahua auth bypass). [Code](https://github.com/skausky/rtsp-camera-scanner) |
+| [Insider Threat Detector](./projects/07-insider-threat-detector/) | A Windows agent in C (processes, USB, clipboard, window titles, uploads) that reports to a Flask server with risk scoring, alerts and a live dashboard. Started as a team class project; I wrote the agent, the server and the dashboard. [Code](https://github.com/skausky/InsiderThreatDetector) |
 | [Home monitoring lab](./projects/12-home-lab/) | Home Assistant on a Raspberry Pi with mmWave radar sensors on ESP32 boards, Frigate for cameras, MQTT and AdGuard DNS. The radar data is what I used to check ackwave. |
-| [RoadWatch](./projects/16-roadwatch/) | Three ESP32 boards in a car that passively pick out ALPR cameras and police equipment over Wi-Fi and Bluetooth. Drive-tested, with what the devices leak and how to fix it. [Code](https://github.com/skausky/roadwatch) |
+| [RTSP Camera Scanner](./projects/14-rtsp-camera-scanner/) | Audits a network I own for IP cameras with default logins, open streams and known CVEs (CVE-2017-7921, Dahua auth bypass), so they can be found and fixed. [Code](https://github.com/skausky/rtsp-camera-scanner) |
+| [RoadWatch](./projects/16-roadwatch/) | Passive RF fingerprinting: three ESP32 boards that identify networked roadside and vehicle devices (ALPR cameras, fleet routers) from the Wi-Fi and Bluetooth data they broadcast. Receive-only and drive-tested, with a write-up of what these devices leak and how vendors could fix it. [Code](https://github.com/skausky/roadwatch) |
+| [CamJam](./projects/13-camjam/) | A Wi-Fi monitoring and deauthentication lab tool, run only on my own network, built so I'd know exactly what a deauth attack looks like before writing detections for it. [Code](https://github.com/skausky/camjam) |
 
 ## School and lab research
 

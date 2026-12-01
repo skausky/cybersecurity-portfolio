@@ -6,3 +6,4 @@ camjam_v2/web/node_modules/
 camjam_v2/web/dist/
 .env
 .DS_Store
+.continue/
