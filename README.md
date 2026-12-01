@@ -42,8 +42,9 @@ Notes I wrote while studying for SOC work. They're reference material, not labs 
 ## Skills
 
 - **Languages:** C, Python, C#, PowerShell, Bash
-- **Wireless and embedded:** 802.11 frame injection, Wi-Fi CSI, ESP32 / ESP-IDF / FreeRTOS, aircrack-ng, Wireshark
+- **Wireless and embedded:** 802.11 frame injection, Wi-Fi CSI, ESP32 / ESP-IDF / FreeRTOS, aircrack-ng
 - **Security:** MITRE ATT&CK, CVE analysis, AMSI and Defender internals, privilege escalation, detection write-ups
+- **Forensics and network analysis (coursework):** FTK Imager, Autopsy, Volatility, Wireshark, Cisco Packet Tracer
 - **Infrastructure:** Linux, Windows, Home Assistant, MQTT, Raspberry Pi, Flask, Git
 
 ## Education

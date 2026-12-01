@@ -17,6 +17,8 @@
 
 - **AMSI and Windows Defender bypass (C#):** team capstone; I wrote the AMSI memory-patching code, and we documented how Defender and logging can still catch it. See [the project](../projects/06-amsi-defender-bypass/).
 - **Insider Threat Detector:** a team class project; I wrote the Windows agent in C, the Flask server and the dashboard. See [the project](../projects/07-insider-threat-detector/).
+- **Digital forensics:** disk imaging with FTK Imager, case analysis in Autopsy, memory analysis with Volatility.
+- **Network analysis:** packet and frame inspection in Wireshark; network design and simulation in Cisco Packet Tracer.
 - **Network intrusion detection:** Suricata rules and Zeek log analysis in class. My notes are [here](../projects/10-network-ids-lab/).
 
 ## Continuing Education
