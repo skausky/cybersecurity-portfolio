@@ -1,6 +1,8 @@
-# RoadWatch: Passive RF Detection of Surveillance Gear From a Moving Car
+# RoadWatch: Passive RF Fingerprinting of Networked Roadside and Vehicle Devices
 
-> Three ESP32 boards on a dashboard that listen to 2.4 GHz Wi-Fi and Bluetooth Low Energy while driving. They flag ALPR cameras, body cams and in-vehicle routers from the radio traffic those devices broadcast, then alert on an iPhone dashboard and a buzzer.
+> Three ESP32 boards on a dashboard that listen to 2.4 GHz Wi-Fi and Bluetooth Low Energy while driving. They identify networked devices such as ALPR cameras, body cams and fleet routers from the radio traffic those devices broadcast, then alert on an iPhone dashboard and a buzzer.
+
+> **Why it matters for defenders:** this is the same OUI, SSID and BLE fingerprinting that wireless IDS and asset-discovery tools use. It also shows how much these devices give away just by being on: anyone nearby can identify them without connecting. The write-up covers what leaks and how vendors could reduce it.
 
 > **Scope:** Receive-only. Nothing is jammed, spoofed or connected to. The only transmissions are standard BLE scan requests and the link to my own phone. Capture logs stay local and are not published, because they contain other people's device addresses.
 
