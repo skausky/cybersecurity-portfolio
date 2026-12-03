@@ -4,6 +4,10 @@ I finished my B.S. in Cybersecurity in May 2026 and I'm looking for an entry-lev
 
 I learn by building things and then working out how a defender would catch them. This page shows the projects I've documented so far, and I'm adding more as I write them up. Each one says what I built, what went wrong, and what a SOC would actually see.
 
+**Start here:** [Insider Threat Detector](./projects/07-insider-threat-detector/) (endpoint monitoring and alerting), [ackwave](./projects/15-ackwave/) (tested against ground-truth data), and the [detection rules](./projects/02-siem-detection-rules/) and [IR playbooks](./projects/03-incident-response-playbooks/) in the defender notes below.
+
+> All offensive and wireless work here was done only on my own networks, devices and lab VMs, for learning how to detect and defend against it.
+
 ## Projects I built
 
 | Project | What it is |
@@ -15,7 +19,17 @@ I learn by building things and then working out how a defender would catch them.
 | [RoadWatch](./projects/16-roadwatch/) | Passive RF fingerprinting: three ESP32 boards that identify networked roadside and vehicle devices (ALPR cameras, fleet routers) from the Wi-Fi and Bluetooth data they broadcast. Receive-only and drive-tested, with a write-up of what these devices leak and how vendors could fix it. [Code](https://github.com/skausky/roadwatch) |
 | [CamJam](./projects/13-camjam/) | A Wi-Fi monitoring and deauthentication lab tool, run only on my own network, built so I'd know exactly what a deauth attack looks like before writing detections for it. [Code](https://github.com/skausky/camjam) |
 
-## School and lab research
+## Detection and response notes
+
+Rules, queries, playbooks and hardening scripts I wrote while studying for SOC work. They're reference material, not labs I ran myself:
+
+- [Detection rules](./projects/02-siem-detection-rules/): Sigma rules for PowerShell download cradles, SSH brute force and new Windows services.
+- [Threat hunting](./projects/04-threat-hunting-log-analysis/): Splunk and KQL queries for failed logons and LOLBin execution.
+- [IR playbooks](./projects/03-incident-response-playbooks/): ransomware, phishing and compromised account.
+- [Hardening](./projects/05-system-hardening/): SSH and Windows audit scripts.
+- [SOC lab design](./projects/01-home-soc-lab/) · [network IDS](./projects/10-network-ids-lab/)
+
+## School and lab research (offensive research, with detections)
 
 | Project | What it is |
 |---|---|
@@ -29,22 +43,13 @@ I learn by building things and then working out how a defender would catch them.
 - [CVE research](./writeups/cve-research/): root cause, exploitation, detection and patch for specific CVEs.
 - [TryHackMe: Blue](./writeups/tryhackme/blue/): EternalBlue from the defender's side.
 
-## Study notes
-
-Notes I wrote while studying for SOC work. They're reference material, not labs I ran myself:
-[SOC lab design](./projects/01-home-soc-lab/) ·
-[detection rules](./projects/02-siem-detection-rules/) ·
-[IR playbooks](./projects/03-incident-response-playbooks/) ·
-[threat hunting](./projects/04-threat-hunting-log-analysis/) ·
-[hardening](./projects/05-system-hardening/) ·
-[network IDS](./projects/10-network-ids-lab/)
-
 ## Skills
 
 - **Languages:** C, Python, C#, PowerShell, Bash
 - **Scripting and automation:** Python, Bash, PowerShell, REST APIs, webhooks; automated scanning, alerting, reporting and testing pipelines
-- **Wireless and embedded:** 802.11 frame injection, Wi-Fi CSI, ESP32 / ESP-IDF / FreeRTOS, aircrack-ng
-- **Security:** MITRE ATT&CK, CVE analysis, AMSI and Defender internals, privilege escalation, detection write-ups
+- **Wireless and embedded:** 802.11 frame analysis and injection, Wi-Fi CSI, ESP32 / ESP-IDF / FreeRTOS, aircrack-ng
+- **Defensive security:** SIEM concepts, incident response, log analysis, threat hunting (SPL, KQL), Sigma rules, MITRE ATT&CK, detection write-ups
+- **Offensive research (lab only):** CVE analysis, AMSI and Defender internals, privilege escalation, wireless attacks
 - **Forensics and network analysis (coursework):** FTK Imager, Autopsy, Volatility, Wireshark, Cisco Packet Tracer
 - **Infrastructure:** Linux, Windows, Home Assistant, MQTT, Raspberry Pi, Flask, Git
 
