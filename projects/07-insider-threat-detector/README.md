@@ -1,10 +1,14 @@
 # Insider Threat Detector
 
-A Windows monitoring agent written in C that reports user activity to a small Python server, which scores each event for risk, raises alerts and shows everything on a live dashboard. This started as a team project for a class; I wrote the agent, the server and the dashboard.
+An endpoint telemetry pipeline in the style of a small SIEM: a Windows agent in C collects process, USB, clipboard, window-title and upload events, and a Python server scores each one for risk, raises alerts and feeds a live dashboard. This started as a team project for a class; I wrote the agent, the server and the dashboard.
 
 **Code:** [github.com/skausky/InsiderThreatDetector](https://github.com/skausky/InsiderThreatDetector)
 
-Only for lab machines you own, with the user's knowledge. It records clipboard text, window titles and screenshots, so running it on someone else's computer would be a serious privacy problem.
+> Lab use only. Run it on machines you own, with the user's knowledge.
+
+## What a SOC would see
+
+The agent is noisy, which makes it a good detection exercise. A new unsigned executable, a hidden window, regular HTTP posts to one internal host and screen capture API calls would all show up. A Sysmon config logging process creation (event 1) and network connections (event 3) would catch it within a minute. Details are in [What a defender sees](#what-a-defender-sees) below.
 
 ## How it works
 
