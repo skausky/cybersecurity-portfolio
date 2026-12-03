@@ -2,7 +2,7 @@
 
 Entry-level **SOC analyst, security analyst or IT help desk** candidate · B.S. Cybersecurity, Illinois State University (May 2026) · CompTIA Security+ in progress · Chicago area, open to on-site, hybrid or remote
 
-[LinkedIn](https://www.linkedin.com/in/sean-spakausky) · [GitHub](https://github.com/skausky)
+[LinkedIn](https://www.linkedin.com/in/sean-spakausky-77b7ba2b8) · [GitHub](https://github.com/skausky)
 
 I learn by building things, testing them against real data, and then working out how a defender would catch them. Every project here is written up: what I built, what went wrong, and what a SOC would see.
 
