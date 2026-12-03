@@ -1,6 +1,6 @@
 # SOC lab design (notes)
 
-> **Study notes.** I wrote these while studying this topic. They describe how I'd set it up and what to look for; they are not a record of a lab I ran myself.
+> **Study notes.** I wrote these while studying this topic. They describe how I'd set it up and what to look for; they are not a record of a lab I ran myself. I'm now building a real lab on the Elastic Stack: see [project 17](../17-elastic-soc-lab/).
 
 > A virtualized Security Operations Center built to generate real telemetry, simulate adversary behavior, and validate detections end-to-end.
 

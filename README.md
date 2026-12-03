@@ -14,6 +14,10 @@ I learn by building things, testing them against real data, and then working out
 - **Wrote detection and response material**: Sigma rules, Splunk and KQL hunting queries, and incident response playbooks for ransomware, phishing and compromised accounts.
 - **Customer-facing work since 2019**: part-time HVAC assistant, working in customers' homes and following electrical and refrigerant safety procedures.
 
+## In progress: home SOC lab
+
+I'm building a home SOC lab on the **Elastic Stack (ELK)** with Active Directory, Sysmon, Atomic Red Team attack tests and my own Sigma rules, then working each alert through to an incident report. [Build plan and progress](./projects/17-elastic-soc-lab/)
+
 ## Detection and response notes
 
 Rules, queries, playbooks and hardening scripts I wrote while studying for SOC work. They're reference material, not labs I ran in production:
