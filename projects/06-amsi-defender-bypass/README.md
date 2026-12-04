@@ -12,7 +12,7 @@ This project covers two layers of evasion:
 1. **AMSI bypass** — preventing `amsi.dll` from scanning in-memory PowerShell/C# content
 2. **Defender signature evasion** — avoiding static pattern detection of known-bad strings and byte sequences
 
-I was the primary developer on this as a capstone team project; it gave me direct experience with the offensive side of the detection problem.
+This was a team capstone. I wrote the C# that patches AMSI in memory; as a team we then documented how Defender and logging can still catch it. It gave me direct experience with the offensive side of the detection problem.
 
 ## Skills & Technologies
 
@@ -54,7 +54,7 @@ var scanPtr = GetProcAddress(amsi, "AmsiScanBuffer");
 
 ### Bypass Technique 2 — Reflection-based Assembly Loading
 
-Loading shellcode or payloads via `Assembly.Load(byte[])` from a byte array avoids touching disk entirely, bypassing file-based scanning.
+Loading a .NET assembly with `Assembly.Load(byte[])` runs it from memory without touching disk, so file-based scanning never sees it. Since .NET Framework 4.8, though, the CLR hands those in-memory assemblies to AMSI as well, which is exactly why loaders patch AMSI *first* and load second. The two techniques depend on each other.
 
 ### Defender Evasion — Obfuscation Patterns
 
@@ -70,37 +70,49 @@ This is the reason to build it: understanding the attack makes you better at cat
 
 | Defensive Signal | Log Source | ATT&CK |
 |-----------------|------------|--------|
-| PowerShell process spawned with encoded `-EncodedCommand` | Sysmon Event ID 1 / Windows Event 4688 | T1059.001 |
-| `VirtualProtect` called on `amsi.dll` address range | Sysmon Event ID 8 (CreateRemoteThread) / ETW | T1562.001 |
-| `Assembly.Load` called with byte array (no file path) | .NET ETW provider / AMSI telemetry | T1620 |
-| AMSI result overridden — telemetry gap | Windows Defender alert (pre-bypass) | T1562.001 |
-| Encoded or obfuscated PowerShell | PowerShell Script Block Logging (Event 4104) | T1027 |
+| PowerShell started with `-EncodedCommand` | Sysmon Event ID 1 / Security Event 4688 (with command-line logging) | T1059.001 |
+| Bypass code itself: `AmsiUtils`, `amsiInitFailed`, `AmsiScanBuffer` in a script | PowerShell Script Block Logging (Event 4104) | T1562.001 |
+| Memory protection changed on `amsi.dll` code in the process | Kernel ETW (Microsoft-Windows-Threat-Intelligence), consumed by EDRs. Sysmon does **not** log in-process memory patching | T1562.001 |
+| `amsi.dll` and `clr.dll` loaded by an unusual binary | Sysmon Event ID 7 (image load) | T1620 |
+| Assembly loaded from a byte array (no file path) | .NET runtime ETW (Microsoft-Windows-DotNETRuntime, loader events) | T1620 |
+| Known patch stubs and bypass strings | Defender / Defender for Endpoint signatures and AMSI-tampering alerts | T1562.001 |
+| Encoded or obfuscated PowerShell | Script Block Logging (Event 4104) records the de-obfuscated block | T1027 |
 
 ### Key defensive takeaways
 
 1. **Behavioral detection beats signatures.** Signature-based AV loses once the attacker changes one byte. EDR tools (CrowdStrike, Defender for Endpoint) that hook at the kernel/ETW layer are much harder to fully blind.
 2. **Script Block Logging is your friend.** Even if AMSI is patched, PowerShell Script Block Logging (Event ID 4104) captures the decoded script content *before* execution — many AMSI bypasses don't address this.
-3. **Patch attempts leave artifacts.** `VirtualProtect` on `amsi.dll` memory ranges is a detectable behavior — CrowdStrike and similar EDRs alert on this pattern regardless of whether the patch succeeds.
+3. **Patch attempts leave artifacts.** Making `amsi.dll` code writable is visible to kernel ETW, so EDRs that consume it can alert on the attempt even when the patch succeeds. Sysmon alone can't see it, which is a real gap for SOCs without an EDR.
 4. **Process lineage matters.** `powershell.exe` spawned by `winword.exe` or `outlook.exe` is suspicious; spawned by a C# binary is even more so.
 
-### Sigma rule concept for AMSI patch detection
+### Sigma rule: AMSI bypass strings in PowerShell
+
+The patch itself isn't visible to Sysmon, but in PowerShell the bypass has to name what it's patching, and Script Block Logging (4104) records it even if AMSI is blinded:
 
 ```yaml
-title: Suspicious VirtualProtect on AMSI DLL
+title: AMSI Bypass Strings in PowerShell Script Block
 status: experimental
+description: Script blocks referencing AMSI internals that bypasses patch or flip
 tags:
   - attack.defense_evasion
   - attack.t1562.001
 logsource:
   product: windows
-  category: process_access
+  category: ps_script          # Event 4104; requires Script Block Logging
 detection:
   selection:
-    TargetObject|contains: 'amsi.dll'
-    GrantedAccess|contains: '0x40'    # PAGE_EXECUTE_READWRITE
+    ScriptBlockText|contains:
+      - 'AmsiUtils'
+      - 'amsiInitFailed'
+      - 'AmsiScanBuffer'
+      - 'amsiContext'
   condition: selection
+falsepositives:
+  - Security tooling and research scripts that reference AMSI
 level: high
 ```
+
+Obfuscation (`'Am'+'si'`) can split these strings in the first block, but when the rebuilt code is run through `Invoke-Expression` or `[ScriptBlock]::Create`, 4104 logs that new block in plain text, so the rule still fires there. For compiled C# loaders, which never touch PowerShell, the signals are the image load (Sysmon 7) and EDR telemetry above.
 
 ## Source Layout
 
@@ -119,7 +131,7 @@ src/
 ## What I Learned
 
 - **How AMSI works at the API level** — not just "it scans things" but specifically which functions are called and when.
-- **Why memory patching works and why it's increasingly detectable** — EDRs monitor for exactly this pattern using kernel callbacks.
+- **Why memory patching works and where it's visible** — the patch is invisible to Sysmon, but kernel ETW (which EDRs consume) and Script Block Logging still see it.
 - **The difference between signature evasion and behavioral evasion** — signature changes are a cat-and-mouse game; behavioral detections are much stickier.
 - **How to write detections for evasion attempts** — the attacker has to *do something* to bypass AMSI, and that something is detectable.
 

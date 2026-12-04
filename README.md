@@ -10,7 +10,8 @@ I learn by building things, testing them against real data, and then working out
 
 - **Built an endpoint monitoring pipeline** ([Insider Threat Detector](./projects/07-insider-threat-detector/)): a Windows agent in C feeds a Flask API that risk-scores events, sends alerts and runs a live dashboard. I also documented the Sysmon events (1 and 3) that would expose the agent itself.
 - **Cut false alarms by more than half** ([ackwave](./projects/15-ackwave/)): from 17.3 to 7.1 per hour with no missed detections, by replaying an overnight recording against radar ground truth. Backed by 300+ unit checks.
-- **Tracked down silent failures** ([RoadWatch](./projects/16-roadwatch/)): found alerts being dropped during field testing and fixed them with priority queuing and drop counters.
+- **Tracked down silent failures** ([RoadWatch](./projects/16-roadwatch/)): found alerts being dropped during field testing and fixed them with priority queuing and drop counters, then added watchdogs, crash reporting and link-loss alarms so the system reports its own faults.
+- **Know how defenses get blinded, and what still sees it** ([AMSI bypass](./projects/06-amsi-defender-bypass/)): wrote the C# that patches AMSI in memory for a team capstone, then mapped the telemetry that survives it (Script Block Logging 4104, Sysmon image loads, kernel ETW) and wrote a Sigma rule for it.
 - **Wrote detection and response material**: Sigma rules, Splunk and KQL hunting queries, and incident response playbooks for ransomware, phishing and compromised accounts.
 - **Customer-facing work since 2019**: part-time HVAC assistant, working in customers' homes and following electrical and refrigerant safety procedures.
 
@@ -36,7 +37,7 @@ Rules, queries, playbooks and hardening scripts I wrote while studying for SOC w
 | [ackwave](./projects/15-ackwave/) | An ESP32-S3 that detects people moving by measuring the Wi-Fi signal from a router it never connects to. C firmware, detection on the board, tested overnight against a mmWave radar. [Code](https://github.com/skausky/ackwave) |
 | [Home monitoring lab](./projects/12-home-lab/) | Home Assistant on a Raspberry Pi with mmWave radar sensors on ESP32 boards, Frigate for cameras, MQTT and AdGuard DNS. The radar data is what I used to check ackwave. |
 | [RTSP Camera Scanner](./projects/14-rtsp-camera-scanner/) | A Python pipeline that automates camera security audits on a network I own: discovery, default-login and CVE checks (CVE-2017-7921, Dahua auth bypass), then JSONL/CSV reports and a live dashboard. [Code](https://github.com/skausky/rtsp-camera-scanner) |
-| [RoadWatch](./projects/16-roadwatch/) | Passive RF fingerprinting: three ESP32 boards that identify networked roadside and vehicle devices from the Wi-Fi and Bluetooth data they broadcast. Receive-only and drive-tested, with a write-up of what these devices leak and how vendors could fix it. [Code](https://github.com/skausky/roadwatch) |
+| [RoadWatch](./projects/16-roadwatch/) | Passive RF fingerprinting: three ESP32 boards that identify networked roadside and vehicle devices from the Wi-Fi and Bluetooth data they broadcast. Receive-only and drive-tested, with host-tested alert rules, self-monitoring (watchdog, crash and link-loss reporting) and a write-up of what these devices leak and how vendors could fix it. [Code](https://github.com/skausky/roadwatch) |
 | [CamJam](./projects/13-camjam/) | A Wi-Fi monitoring and deauthentication lab tool, run only on my own network, built so I'd know exactly what a deauth attack looks like before writing detections for it. [Code](https://github.com/skausky/camjam) |
 
 ## Writeups
@@ -53,21 +54,16 @@ Rules, queries, playbooks and hardening scripts I wrote while studying for SOC w
 - **Forensics (coursework):** FTK Imager, Autopsy, Volatility
 - **Wireless and embedded:** 802.11 frame analysis, ESP32 / ESP-IDF / FreeRTOS, aircrack-ng
 
-## Offensive research (lab only, with detections)
+## Attack-and-detect labs
 
-> All offensive and wireless work in this repo was done only on my own networks, devices and lab VMs, to learn how to detect and defend against it.
-
-<details>
-<summary>School and lab research: AMSI bypass, wireless attacks, payload staging, privilege escalation</summary>
+> Lab only: all offensive and wireless work here was done on my own networks, devices and lab VMs. Each one ends with what a defender sees and how to detect it.
 
 | Project | What it is |
 |---|---|
-| [AMSI and Defender bypass](./projects/06-amsi-defender-bypass/) | Team capstone. I wrote the C# that patches AMSI in memory; we then documented how Defender and logging can still catch it. |
+| [AMSI and Defender bypass](./projects/06-amsi-defender-bypass/) | Team capstone. I wrote the C# that patches AMSI in memory; we then documented the telemetry that still catches it (Script Block Logging, Sysmon, kernel ETW) with ATT&CK mappings and a Sigma rule. |
 | [Wireless attack lab](./projects/08-wireless-attack-lab/) | A CTF lab: passive recon, finding the client, deauthenticating it to capture the WPA handshake, and the alerts a wireless IDS raises. |
 | [Cross-platform loader](./projects/09-cross-platform-loader/) | Building a C# payload on Linux and staging it to a Windows lab VM, and where each step shows up in logs. |
 | [Privilege escalation research](./projects/11-privesc-research/) | Linux and Windows privilege escalation practised on TryHackMe and my own VMs, mapped to ATT&CK with how to detect each one. |
-
-</details>
 
 ## Education and certifications
 

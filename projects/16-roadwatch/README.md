@@ -47,7 +47,7 @@ sniffer (ch 11/6/1) screen, merging    (body cams, tags)
 
 ## What I built
 
-On top of the upstream single-board firmware (about 6,000 lines across three commits):
+On top of the upstream single-board firmware (about 5,600 lines of code):
 
 - The three-board architecture: BLE links between boards, independent reconnects, per-peer outboxes, duplicate merging
 - The screen UI on the WaveShare board and the iPhone dashboard (alerts, link status, survey/device view)
@@ -55,11 +55,15 @@ On top of the upstream single-board firmware (about 6,000 lines across three com
 - A **survey mode** that logs everything heard, not just matches, so misses can be investigated after a drive
 - A host-side replay test (`test_replay.cpp`) and `check_misses.py`, which lists devices that were heard but never alerted
 - Channel plan and dwell time as build flags, so each board can be tuned without code changes
+- An **alert policy that alerts on change, not presence**: an abrupt pattern for police gear, faint blips for drones, and devices that stay nearby (parked, or following) go quiet unless they get closer. Written as pure C++ and host-tested scenario by scenario
+- **Self-monitoring**: a loop watchdog that restarts a hung board, reset reasons and lowest free memory in every heartbeat, a log entry when a peer board reboots, and a buzzer warning when the buzzer board loses its link
+- An OUI database builder that merges the IEEE, Wireshark and Nmap registries, and a generator that turns it into the firmware's lookup table
 
 ## Results and lessons from drive testing
 
 - **The first drive missed things it should have caught.** A parked ALPR camera and a police vehicle were both missed, and one board logged nothing. Instead of guessing, I added survey mode and went back out to collect ground truth.
 - **Found silent drop points in the alert path.** The survey showed a fleet router that *was* heard but never reached the phone. The cause was delivery: the alert queue and the outbox were overflowing during busy stretches. I fixed it with priority-based admission and counters in the heartbeat so drops are visible instead of silent.
+- **Alerts that were late or never sounded.** The buzzer ran in the main loop, so a flash write or a burst of serial output delayed it; it now runs in its own FreeRTOS task. A BLE connection setting (slave latency 4) let alerts relayed to the buzzer board wait up to 600 ms; that's now under about 50 ms. A first-sighting message lost during a reconnect used to silence that device for good; the buzzer board now decides first sightings itself.
 - **Other field bugs fixed:** a GATT method mismatch between firmware and dashboard, channel dwell timing that missed beacons, an RSSI floor that filtered out real far-away hits, and a variable-length array on a task stack that risked overflow.
 - **Hardware limits matter as much as code.** Many in-vehicle routers use 5 GHz, which the ESP32 can't hear. Mounting height changed range a lot. Common chip vendors (Espressif, Liteon) appear in both cameras and ordinary consumer gear, so OUI alone is not enough to flag them, and they're kept as low-confidence.
 - Early warning is about **10–20 seconds at highway speed** for Wi-Fi targets. BLE from body cams confirms presence at short range rather than giving early warning.
