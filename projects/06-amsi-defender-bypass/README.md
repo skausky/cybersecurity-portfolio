@@ -12,7 +12,7 @@ This project covers two layers of evasion:
 1. **AMSI bypass** — preventing `amsi.dll` from scanning in-memory PowerShell/C# content
 2. **Defender signature evasion** — avoiding static pattern detection of known-bad strings and byte sequences
 
-This was a team capstone. I wrote the C# that patches AMSI in memory; as a team we then documented how Defender and logging can still catch it. It gave me direct experience with the offensive side of the detection problem.
+This was a team capstone where I owned the entire offensive component: AMSI patching, payload encryption, in-memory loading, and automation. A teammate handled the reverse shell payload; I integrated it and built everything around it. We then documented the telemetry that still catches it, which is what this page focuses on.
 
 ## Skills & Technologies
 
@@ -54,13 +54,24 @@ var scanPtr = GetProcAddress(amsi, "AmsiScanBuffer");
 
 ### Bypass Technique 2 — Reflection-based Assembly Loading
 
-Loading a .NET assembly with `Assembly.Load(byte[])` runs it from memory without touching disk, so file-based scanning never sees it. Since .NET Framework 4.8, though, the CLR hands those in-memory assemblies to AMSI as well, which is exactly why loaders patch AMSI *first* and load second. The two techniques depend on each other.
+Loading a .NET assembly with `Assembly.Load(byte[])` runs it from memory without touching disk, so file-based scanning never sees it. Since .NET Framework 4.8, though, the CLR hands those in-memory assemblies to AMSI as well, which is exactly why loaders patch AMSI *first* and load second. The two techniques depend on each other — I ran into this ordering issue while building it and had to work out why the loader failed when I patched after decrypting.
+
+### The full pipeline
+
+The loader is four stages, each a separate C# program automated end-to-end with a PowerShell script:
+
+1. **AES Encryption Tool** — encrypts the payload for delivery
+2. **XOR Encryption Layer** — encrypts commonly flagged strings that would cause static detections (AV string signatures are defeated here, not at runtime)
+3. **Loader / Decryption Module** — decrypts AES and XOR in memory, then executes via `Assembly.Load()`, keeping the payload fileless throughout
+4. **Payload** — lightly adapted to run correctly when loaded from memory rather than from disk
+
+I also added a 32/64-bit architecture check before loading: a mismatch causes a silent failure with no useful error, which I found out the hard way during testing.
 
 ### Defender Evasion — Obfuscation Patterns
 
-- String concatenation and runtime building of flagged terms (avoids static signature hits)
-- Base64/XOR encoding of payload bytes, decoded at runtime
-- GUID-based or random variable naming in generated code
+- **XOR-encrypted strings** — static signatures can't match what isn't plaintext on disk or in the initial script
+- **AES-encrypted payload bytes** — the binary itself is never on disk in a recognizable form
+- String concatenation and runtime building of remaining flagged terms
 
 ## Detection & Defensive Relevance
 
@@ -118,12 +129,12 @@ Obfuscation (`'Am'+'si'`) can split these strings in the first block, but when t
 
 ```
 src/
-├── AmsiPatch/
-│   ├── AmsiPatch.cs        ← AmsiScanBuffer memory patch
-│   └── ReflectionLoader.cs ← in-memory assembly loading
-├── ObfuscationSamples/
-│   └── StringObfuscation.cs
-└── AmsiBypass.sln
+├── AesEncryptor/        ← encrypts payload for delivery
+├── XorEncryptor/        ← encrypts flagged strings to defeat static sigs
+├── Loader/              ← decrypts AES + XOR in memory, loads via Assembly.Load()
+│   └── Loader.cs        ← includes arch check and AMSI patch (patch runs first)
+├── Payload/             ← adapted for in-memory execution
+└── automate.ps1         ← runs the full pipeline end-to-end
 ```
 
 > **Note:** Source files are intentionally omitted from the public repo. The techniques documented here are covered in public research (ired.team, S3cur3Th1sSh1t, etc.). This README documents the educational outcome, not a deployment-ready tool.
@@ -132,7 +143,9 @@ src/
 
 - **How AMSI works at the API level** — not just "it scans things" but specifically which functions are called and when.
 - **Why memory patching works and where it's visible** — the patch is invisible to Sysmon, but kernel ETW (which EDRs consume) and Script Block Logging still see it.
-- **The difference between signature evasion and behavioral evasion** — signature changes are a cat-and-mouse game; behavioral detections are much stickier.
+- **The difference between signature evasion and behavioral evasion** — XOR killed static detections immediately; behavioral detections (ETW, 4104) survived everything I tried.
+- **CLR internals matter** — .NET 4.8's AMSI integration for `Assembly.Load()` is the reason patch-before-load is necessary, not just convention.
+- **Silent failures are the hardest bugs** — the architecture mismatch gave no error. Adding the 32/64-bit check came from debugging, not from reading docs.
 - **How to write detections for evasion attempts** — the attacker has to *do something* to bypass AMSI, and that something is detectable.
 
 ## References
