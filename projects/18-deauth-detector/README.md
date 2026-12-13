@@ -45,6 +45,14 @@ Live testing against CamJam on my own network is next.
 - **Splunk SPL, Elastic KQL and ES|QL** queries for alerting and hunting (reason-code baselines, most-targeted clients).
 - **An analyst triage checklist:** is it my network, real AP or forged, who was targeted, where is the attacker, and what to fix.
 
+## What this shows for a SOC role
+
+- **Detection engineering, not just tool use:** I wrote the rules, picked the thresholds from what normal traffic looks like, and tested that they stay quiet on benign activity as well as fire on attacks.
+- **Alert quality:** severity rises only when separate pieces of evidence agree, repeat alerts are suppressed so one attack doesn't produce thousands, and alerts can be scoped to the organisation's own access points.
+- **Triage thinking:** every alert says *why* it fired (which spoofing indicators matched), so an analyst can decide quickly, and the triage checklist covers the next steps.
+- **Attack knowledge put to defensive use:** I built the attack first ([CamJam](../13-camjam/)), so the detections are based on what the attack actually puts on the air.
+- **SIEM-ready output:** ECS fields, Sigma, SPL, KQL and ES|QL, the formats a SOC team already works in.
+
 ## Defender's view
 
 | | |
