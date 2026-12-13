@@ -14,7 +14,17 @@ I learn by building things, testing them against real data, and then working out
 - **Built a wireless IDS sensor for deauth attacks** ([deauthdetect](./projects/18-deauth-detector/)): catches deauth floods and forged frames (802.11w violations, sequence-number and signal-strength mismatches), with zero alerts on benign traffic. Outputs ECS JSON for Elastic and Splunk, with Sigma rules and hunting queries. It's the detection side of my CamJam attack tool.
 - **Know how defenses get blinded, and what still sees it** ([AMSI bypass](./projects/06-amsi-defender-bypass/)): wrote the C# that patches AMSI in memory for a team capstone, then mapped the telemetry that survives it (Script Block Logging 4104, Sysmon image loads, kernel ETW) and wrote a Sigma rule for it.
 - **Wrote detection and response material**: Sigma rules, Splunk and KQL hunting queries, and incident response playbooks for ransomware, phishing and compromised accounts.
+- **Troubleshoot it, fix the cause, write it up** ([IT support tickets](./writeups/it-support/)): traced a Wi-Fi adapter's missing 5 GHz band to the wrong kernel driver, fixed a build failure on a new kernel, and scripted a fix that survives reboots and updates. Each ticket ends with how I'd explain it to the user.
 - **Customer-facing work since 2019**: part-time HVAC assistant, working in customers' homes and following electrical and refrigerant safety procedures.
+
+## IT support
+
+What I bring to a help desk role:
+
+- **Customer service in people's homes since 2019** (HVAC assistant): explaining problems to non-technical customers and following electrical and refrigerant safety procedures.
+- **Troubleshooting written up as tickets** ([IT support write-ups](./writeups/it-support/)): symptom, step-by-step isolation, root cause, fix, verification, prevention, and a plain-language note for the user.
+- **Windows and Linux:** drivers, packages and services on Linux; Windows endpoints, Sysmon and PowerShell from my security projects. Active Directory tasks (password resets, account unlocks, groups, Group Policy, user onboarding and offboarding) are part of my lab build below.
+- **Documentation:** every project here has setup steps, troubleshooting notes and a README a new person can follow.
 
 ## In progress: home SOC lab
 
@@ -46,11 +56,12 @@ Rules, queries, playbooks and hardening scripts I wrote while studying for SOC w
 
 - [TryHackMe: Blue](./writeups/tryhackme/blue/): EternalBlue from the defender's side.
 - [CVE research](./writeups/cve-research/): root cause, exploitation, detection and patch for specific CVEs.
+- [IT support tickets](./writeups/it-support/): real problems on my own machines, troubleshot and documented as help desk tickets.
 
 ## Skills
 
 - **Defensive security:** SIEM concepts, incident response, log analysis, threat hunting (SPL, KQL), Sigma rules, MITRE ATT&CK
-- **Systems and support:** Windows, Linux administration, server management, troubleshooting, technical documentation
+- **Systems and support:** Windows, Linux administration (drivers, DKMS, apt/dpkg), server management, troubleshooting, ticket-style documentation
 - **Networking:** LAN/WAN, TCP/IP, Wireshark, Cisco Packet Tracer
 - **Scripting:** Python, Bash, PowerShell, C, C#; REST APIs and webhooks
 - **Forensics (coursework):** FTK Imager, Autopsy, Volatility

@@ -7,3 +7,5 @@ Lab and CTF writeups written from the defender's side: what the technique was, h
 | TryHackMe | [Blue](./tryhackme/blue/) | EternalBlue (MS17-010) over SMBv1, Meterpreter | Disable SMBv1, patch MS17-010, watch for new services (event 7045) |
 
 The [CVE research](./cve-research/) notes follow the same pattern for specific CVEs: root cause, exploitation, detection, patch.
+
+[IT support tickets](./it-support/) are written up the help desk way instead: symptom, troubleshooting steps, root cause, fix, verification, prevention, and how I'd explain it to the user.

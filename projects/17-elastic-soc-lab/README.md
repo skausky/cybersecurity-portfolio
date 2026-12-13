@@ -47,6 +47,7 @@ Each phase ends with something I can show: a screenshot, a config file in this f
 - [ ] Promote Windows Server to a domain controller; join Windows 11 to the domain
 - [ ] Create OUs, users and groups; apply a Group Policy (password policy, PowerShell logging)
 - [ ] Practise common tickets: password reset, account unlock, adding a user to a group, mapping a drive
+- [ ] PowerShell script to onboard users from a CSV (account, groups, home drive) and offboard them (disable, remove groups, move to a Disabled OU)
 - **Deliverable:** write-up of the AD setup and the tickets I practised
 
 ### Phase 4: Telemetry
