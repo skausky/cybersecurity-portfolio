@@ -34,9 +34,11 @@ Deauth frames never update the baseline, so a long flood cannot teach the sensor
 - **One alert per attack, not thousands:** a 30 s cooldown per rule and target, with the next alert reporting how many were suppressed.
 - **32 unit and end-to-end tests,** including the cases that must *not* alert.
 
-Live testing against CamJam on my own network, with the alerts shipped into my [Elastic SOC lab](../17-elastic-soc-lab/), is next.
+Live testing against CamJam on my own network is next.
 
 ## SOC integration
+
+> **Planned, not yet connected:** the pieces below are written and ready, but I haven't sent these alerts into my [Elastic SOC lab](../17-elastic-soc-lab/) yet. I'll do that once the lab and live testing are further along.
 
 - **ECS-shaped JSON output** (`event.kind`, `rule.name`, `log.level`, `threat.technique.id`, `observer.name`), so Filebeat ships it with no ingest pipeline. A Filebeat config is included.
 - **Two Sigma rules:** one for high-severity sensor alerts, and a **correlation rule** that recomputes the flood in the SIEM from raw frame events, independent of the sensor's own thresholds.
