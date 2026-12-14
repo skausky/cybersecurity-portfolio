@@ -4,14 +4,15 @@
 **Graduated:** May 2026
 
 ### Relevant Coursework
-- Network Security & Defense
-- Operating Systems Security (Windows & Linux)
-- Digital Forensics & Incident Response
-- Security Operations & SIEM
-- Cryptography Fundamentals
-- Risk Management & Security Governance (NIST CSF)
-- Wireless Security & 802.11 Protocols
-- Malware Analysis & Reverse Engineering
+- Defensive Security
+- Penetration Testing
+- Security Incident & Event Management and Forensics
+- Cryptography and Trusted Systems
+- Linux Administration
+- Server Management
+- Data Communications and Networking
+- Practical Telecommunication Networking
+- Technical Writing
 
 ### Class projects
 

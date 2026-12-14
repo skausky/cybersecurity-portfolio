@@ -15,7 +15,6 @@ I learn by building things, testing them against real data, and then working out
 - **Know how defenses get blinded, and what still sees it** ([AMSI bypass](./projects/06-amsi-defender-bypass/)): wrote the C# that patches AMSI in memory for a team capstone, then mapped the telemetry that survives it (Script Block Logging 4104, Sysmon image loads, kernel ETW) and wrote a Sigma rule for it.
 - **Wrote detection and response material**: Sigma rules, Splunk and KQL hunting queries, and incident response playbooks for ransomware, phishing and compromised accounts.
 - **Troubleshoot it, fix the cause, write it up** ([IT support tickets](./writeups/it-support/)): traced a Wi-Fi adapter's missing 5 GHz band to the wrong kernel driver, fixed a build failure on a new kernel, and scripted a fix that survives reboots and updates. Each ticket ends with how I'd explain it to the user.
-- **Customer-facing work since 2019**: part-time HVAC assistant, working in customers' homes and following electrical and refrigerant safety procedures.
 
 ## IT support
 
