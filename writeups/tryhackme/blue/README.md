@@ -34,7 +34,7 @@ I focused less on running the exploit and more on the question: *what would each
   - SMBv1 usage itself is an anomaly — alert on SMBv1 negotiation at the network layer (Suricata/Zeek) and on hosts still permitting it.
   - The payload commonly installs a service → my [**New Windows Service** Sigma rule](../../../projects/02-siem-detection-rules/sigma/windows_new_service.yml) (Event ID 7045) would fire.
   - Post-exploitation PowerShell maps to my [**PowerShell download cradle** rule](../../../projects/02-siem-detection-rules/sigma/powershell_download_cradle.yml).
-  - LSASS access for credential dumping → a known gap in my [coverage map](../../../projects/02-siem-detection-rules/#-coverage-map) (T1003) — this room is a good prompt to close it.
+  - LSASS access for credential dumping → a known gap in my [coverage map](../../../projects/02-siem-detection-rules/#coverage-map) (T1003) — this room is a good prompt to close it.
 - **Prevent / harden:**
   - **Disable SMBv1 entirely** and **patch MS17-010** — both are checked by my [Windows audit script](../../../projects/05-system-hardening/windows/Invoke-WindowsAudit.ps1).
   - Network segmentation to limit SMB exposure between hosts.

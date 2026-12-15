@@ -21,9 +21,8 @@ detection:
   filter_known_good:
     ServiceName:
       - 'Npcap Loopback Adapter'
-      - 'PSEXESVC'   # remove if PsExec is not authorized in your environment
   condition: selection and not filter_known_good
 falsepositives:
   - Legitimate software installation and updates.
-  - Administrative tooling (PsExec) where authorized — keep an allowlist.
+  - Administrative tooling (PsExec) where authorized. PsExec creates a PSEXESVC service, and attackers use it too, so the rule does not exclude it. Allowlist it only where your team confirms PsExec use.
 level: medium

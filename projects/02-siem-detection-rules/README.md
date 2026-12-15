@@ -45,7 +45,8 @@ detection:
       - 'DownloadString'
       - 'DownloadFile'
       - 'Net.WebClient'
-      - 'IEX'
+      - 'IEX ('
+      - 'IEX('
       - 'Invoke-Expression'
   condition: selection_img and selection_cmd
 falsepositives:

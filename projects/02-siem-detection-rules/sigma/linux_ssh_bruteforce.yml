@@ -1,3 +1,26 @@
+title: Linux SSH Failed Login (base event)
+id: c2e7f9a4-5b1d-4e3c-9a6f-2d8b4c0e1a58
+name: ssh_failed_login
+status: experimental
+description: >
+  One failed SSH authentication attempt. Used as the input to the brute-force
+  correlation rule below. Assumes the log pipeline parses sshd lines into the
+  fields message and src_ip.
+author: skausky
+date: 2026/06/01
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    message|contains:
+      - 'Failed password for'
+      - 'Invalid user'
+  condition: selection
+falsepositives:
+  - Misconfigured automation or backup jobs using stale credentials.
+level: informational
+---
 title: Linux SSH Brute Force Attempt
 id: c2e7f9a4-5b1d-4e3c-9a6f-2d8b4c0e1a57
 status: experimental
@@ -11,15 +34,15 @@ references:
 tags:
   - attack.credential_access
   - attack.t1110
-logsource:
-  product: linux
-  service: sshd
-detection:
-  selection:
-    - 'Failed password for'
-    - 'Invalid user'
-  timeframe: 1m
-  condition: selection | count() by src_ip > 10
+correlation:
+  type: event_count
+  rules:
+    - ssh_failed_login
+  group-by:
+    - src_ip
+  timespan: 1m
+  condition:
+    gt: 10
 falsepositives:
   - Misconfigured automation or backup jobs using stale credentials.
   - Vulnerability scanners during authorized assessments.
