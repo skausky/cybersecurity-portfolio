@@ -23,12 +23,12 @@ What I bring to a help desk role:
 
 - **Customer service in people's homes since 2019** (HVAC assistant): explaining problems to non-technical customers and following electrical and refrigerant safety procedures.
 - **Troubleshooting written up as tickets** ([IT support write-ups](./writeups/it-support/)): symptom, step-by-step isolation, root cause, fix, verification, prevention, and a plain-language note for the user.
-- **Windows and Linux:** drivers, packages and services on Linux; Windows endpoints, Sysmon and PowerShell from my security projects. Active Directory tasks (password resets, account unlocks, groups, Group Policy, user onboarding and offboarding) are part of my lab build below.
+- **Windows and Linux:** drivers, packages and services on Linux; Windows endpoints, Sysmon and PowerShell from my security projects. Active Directory tasks (password resets, account unlocks, groups, Group Policy, user onboarding and offboarding) are the first part of the lab build below, starting January 2027.
 - **Documentation:** every project here has setup steps, troubleshooting notes and a README a new person can follow.
 
-## In progress: home SOC lab
+## Next build: home SOC lab
 
-I'm building a home SOC lab on the **Elastic Stack (ELK)** with Active Directory, Sysmon, Atomic Red Team attack tests and my own Sigma rules, then working each alert through to an incident report. [Build plan and progress](./projects/17-elastic-soc-lab/)
+Starting January 2027: a home SOC lab on the **Elastic Stack (ELK)** with Active Directory, Sysmon, Atomic Red Team attack tests and my own Sigma rules, then working each alert through to an incident report. [Build plan](./projects/17-elastic-soc-lab/)
 
 ## Detection and response notes
 

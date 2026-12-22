@@ -1,6 +1,6 @@
-# Home SOC lab with the Elastic Stack (in progress)
+# Home SOC lab with the Elastic Stack (planned)
 
-> **Status: planned, build starting December 2026.** This page is the build plan. Each phase gets checked off, with screenshots and a short write-up, as I finish it.
+> **Status: planned, build starting January 2027.** This page is the build plan. Each phase gets checked off, with screenshots and a short write-up, as I finish it. I'm doing Phase 3 (Active Directory) before Phase 2, so the domain is ready when the Elastic agents go on.
 
 The [SOC lab design notes](../01-home-soc-lab/) describe how I'd build a lab. This project is me actually building one, end to end:
 
